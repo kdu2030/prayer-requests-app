@@ -85,6 +85,7 @@ export const useUserHomePageBody = () => {
 
   const initializePrayerRequests = React.useCallback(async () => {
     if (joinedPrayerGroups.length === 0 || !userData?.userId) {
+      setHomePageLoadStatus(LoadStatus.Success);
       return;
     }
 

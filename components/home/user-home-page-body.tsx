@@ -70,7 +70,8 @@ export const UserHomePageBody: React.FC = () => {
   return (
     <>
       {joinedNoPrayerGroups && <NoGroupsPlaceholder />}
-      {loadedPrayerRequests.length === 0 ? (
+
+      {loadedPrayerRequests.length === 0 && !joinedNoPrayerGroups ? (
         <NoRecentPostsPlaceholder />
       ) : (
         <View className="flex flex-col relative">

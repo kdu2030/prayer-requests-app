@@ -25,7 +25,7 @@ export const PrayerGroupSectionHeader: React.FC<Props> = ({ title }) => {
       <View
         className="flex flex-row justify-between w-full pb-4 px-4 items-center shadow-md z-10"
         style={{
-          backgroundColor: theme.colors.background,
+          backgroundColor: theme.colors.primary,
           paddingTop: insets.top + 16,
           shadowColor: theme.colors.shadow,
         }}
@@ -35,7 +35,7 @@ export const PrayerGroupSectionHeader: React.FC<Props> = ({ title }) => {
             <MaterialCommunityIcons
               name="close"
               size={28}
-              color={theme.colors.onSurface}
+              color={theme.colors.onSecondary}
             />
           </DismissTouchableOpacity>
 
@@ -44,7 +44,7 @@ export const PrayerGroupSectionHeader: React.FC<Props> = ({ title }) => {
               variant="titleLarge"
               className="ml-2 font-bold"
               numberOfLines={1}
-              style={{ color: theme.colors.primary }}
+              style={{ color: theme.colors.onSecondary }}
             >
               {title}
             </Text>

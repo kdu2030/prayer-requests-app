@@ -37,7 +37,7 @@ export const DrawerHeader: React.FC<DrawerHeaderProps> = ({ navigation }) => {
         style={{
           shadowColor: theme.colors.shadow,
           paddingTop: top + 16,
-          backgroundColor: theme.colors.background,
+          backgroundColor: theme.colors.primary,
         }}
       >
         <View className="flex flex-row items-center">
@@ -45,12 +45,12 @@ export const DrawerHeader: React.FC<DrawerHeaderProps> = ({ navigation }) => {
             onPress={() => navigation.openDrawer()}
             className="mr-2"
           >
-            <Ionicons name="menu" size={28} color={theme.colors.onSurface} />
+            <Ionicons name="menu" size={28} color={theme.colors.onSecondary} />
           </DismissTouchableOpacity>
           <Text
             variant="titleLarge"
             className="font-bold"
-            style={{ color: theme.colors.primary }}
+            style={{ color: theme.colors.onSecondary }}
           >
             {translate("common.appName")}
           </Text>
@@ -61,7 +61,11 @@ export const DrawerHeader: React.FC<DrawerHeaderProps> = ({ navigation }) => {
             onPress={() => router.push("/(drawer)/search")}
             className="mr-4"
           >
-            <Ionicons name="search" size={28} color={theme.colors.onSurface} />
+            <Ionicons
+              name="search"
+              size={28}
+              color={theme.colors.onSecondary}
+            />
           </DismissTouchableOpacity>
 
           <ProfilePicture

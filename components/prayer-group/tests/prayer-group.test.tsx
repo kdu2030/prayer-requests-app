@@ -90,6 +90,13 @@ jest.mock("@expo/vector-icons", () => ({
   Foundation: "",
 }));
 
+const mockUsePathName = jest.fn();
+
+jest.mock("expo-router", () => ({
+  ...jest.requireActual("expo-router"),
+  usePathname: () => mockUsePathName(),
+}));
+
 const mountPrayerGroup = (
   prayerGroupDetails: PrayerGroupDetails,
   useCustomPostPrayerRequestMock: boolean = false,
@@ -113,6 +120,8 @@ const mountPrayerGroup = (
   }
 
   mockGetPrayerGroup.mockReturnValue(mockGetResponse);
+
+  mockUsePathName.mockReturnValue("/prayergroup/2");
 
   return mountComponent(
     <PrayerGroupContextProvider>

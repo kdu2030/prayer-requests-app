@@ -74,26 +74,29 @@ export const usePrayerGroup = (prayerGroupId: number) => {
 
   const { translate } = useI18N();
 
-  const setUpdatedPrayerGroupData = (
-    prayerGroupDetails: PrayerGroupDetails,
-  ) => {
-    setPrayerGroupDetails(prayerGroupDetails);
+  const setUpdatedPrayerGroupData = React.useCallback(
+    (prayerGroupDetails: PrayerGroupDetails) => {
+      setPrayerGroupDetails(prayerGroupDetails);
 
-    setUserData((userData) => {
-      const userPrayerGroups = userData.prayerGroups ?? [];
-      let updatedPrayerGroups = userPrayerGroups.map((prayerGroup) => {
-        if (prayerGroup !== prayerGroupId) {
-          return prayerGroup;
-        }
+      setUserData((userData) => {
+        const userPrayerGroups = userData.prayerGroups ?? [];
+        let updatedPrayerGroups = userPrayerGroups.map((prayerGroup) => {
+          if (prayerGroup !== prayerGroupId) {
+            return prayerGroup;
+          }
 
-        return mapPrayerGroupSummaryFromPrayerGroupDetails(prayerGroupDetails);
+          return mapPrayerGroupSummaryFromPrayerGroupDetails(
+            prayerGroupDetails,
+          );
+        });
+
+        updatedPrayerGroups = sortPrayerGroupSummaries(updatedPrayerGroups);
+
+        return { ...userData, prayerGroups: updatedPrayerGroups };
       });
-
-      updatedPrayerGroups = sortPrayerGroupSummaries(updatedPrayerGroups);
-
-      return { ...userData, prayerGroups: updatedPrayerGroups };
-    });
-  };
+    },
+    [prayerGroupId, setPrayerGroupDetails, setUserData],
+  );
 
   const refreshPrayerGroup = async () => {
     setIsPrayerGroupRefreshing(true);
@@ -121,7 +124,7 @@ export const usePrayerGroup = (prayerGroupId: number) => {
     setIsPrayerGroupRefreshing(false);
   };
 
-  const loadPrayerGroup = async () => {
+  const loadPrayerGroup = React.useCallback(async () => {
     setPrayerGroupDetails(undefined);
     setPrayerGroupLoadStatus(LoadStatus.Loading);
 
@@ -141,9 +144,14 @@ export const usePrayerGroup = (prayerGroupId: number) => {
 
     setUpdatedPrayerGroupData(response.value);
     return response.value;
-  };
+  }, [
+    getPrayerGroup,
+    prayerGroupId,
+    setPrayerGroupDetails,
+    setUpdatedPrayerGroupData,
+  ]);
 
-  const loadPrayerGroupData = async () => {
+  const loadPrayerGroupData = React.useCallback(async () => {
     cleanupPrayerRequests();
 
     const prayerGroupDetails = await loadPrayerGroup();
@@ -160,15 +168,17 @@ export const usePrayerGroup = (prayerGroupId: number) => {
       true,
       DEFAULT_PRAYER_REQUEST_FILTERS,
     );
-  };
-
-  const loadPrayerGroupDataRef = React.useRef<() => void>(loadPrayerGroupData);
-  // TODO: Replace with actual prayer group data refs
+  }, [
+    cleanupPrayerRequests,
+    loadNextPrayerRequestsForGroup,
+    loadPrayerGroup,
+    prayerGroupId,
+  ]);
 
   useFocusEffect(
     React.useCallback(() => {
-      loadPrayerGroupDataRef.current();
-    }, []),
+      loadPrayerGroupData();
+    }, [loadPrayerGroupData]),
   );
 
   const onAddUser = async () => {

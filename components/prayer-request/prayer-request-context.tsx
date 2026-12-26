@@ -84,126 +84,137 @@ export const PrayerRequestContextProvider: React.FC<Props> = ({ children }) => {
 
   const postPrayerRequestFilter = usePostPrayerRequestFilter();
 
-  const cleanupPrayerRequests = async () => {
+  const prayerRequestFiltersRef =
+    React.useRef<PrayerRequestFilterCriteria>(prayerRequestFilters);
+  prayerRequestFiltersRef.current = prayerRequestFilters;
+
+  const cleanupPrayerRequests = React.useCallback(async () => {
     setPrayerRequestFilters(DEFAULT_PRAYER_REQUEST_FILTERS);
     setPrayerRequestIds([]);
     setPrayerRequestMetadata(DEFAULT_PRAYER_REQUEST_METADATA);
 
     setPrayerRequestLoadStatus(LoadStatus.NotStarted);
     setNextPrayerRequestsLoadStatus(LoadStatus.NotStarted);
-  };
+  }, []);
 
-  const loadNextPrayerRequestsForGroup = async (
-    prayerGroupId: number,
-    showCompleteSpinner: boolean,
-    customFilters?: PrayerRequestFilterCriteria,
-  ) => {
-    const setLoadStatus = showCompleteSpinner
-      ? setPrayerRequestLoadStatus
-      : setNextPrayerRequestsLoadStatus;
+  const loadNextPrayerRequestsForGroup = React.useCallback(
+    async (
+      prayerGroupId: number,
+      showCompleteSpinner: boolean,
+      customFilters?: PrayerRequestFilterCriteria,
+    ) => {
+      const setLoadStatus = showCompleteSpinner
+        ? setPrayerRequestLoadStatus
+        : setNextPrayerRequestsLoadStatus;
 
-    const filters = customFilters ?? prayerRequestFilters;
+      const filters = customFilters ?? prayerRequestFiltersRef.current;
 
-    setLoadStatus(LoadStatus.Loading);
+      setLoadStatus(LoadStatus.Loading);
 
-    const response = await postPrayerRequestFilter({
-      ...filters,
-      prayerGroupIds: [prayerGroupId],
-    });
-
-    if (response.isError && showCompleteSpinner) {
-      setLoadStatus(LoadStatus.Error);
-      setPrayerRequestIds([]);
-      return;
-    } else if (response.isError) {
-      setLoadStatus(LoadStatus.Error);
-      openToaster({
-        message: translate("prayerRequest.loading.failure"),
-        variant: "error",
+      const response = await postPrayerRequestFilter({
+        ...filters,
+        prayerGroupIds: [prayerGroupId],
       });
-      return;
-    }
 
-    const newPrayerRequests = response.value.prayerRequests ?? [];
+      if (response.isError && showCompleteSpinner) {
+        setLoadStatus(LoadStatus.Error);
+        setPrayerRequestIds([]);
+        return;
+      } else if (response.isError) {
+        setLoadStatus(LoadStatus.Error);
+        openToaster({
+          message: translate("prayerRequest.loading.failure"),
+          variant: "error",
+        });
+        return;
+      }
 
-    setPrayerRequestMetadata((currentMetadata) => ({
-      pageIndex: response.value.pageIndex,
-      numberOfPages: response.value.numberOfPages,
-      totalCount: response.value.totalCount,
-      prayerRequestsLoaded:
-        (currentMetadata.prayerRequestsLoaded ?? 0) + newPrayerRequests.length,
-    }));
+      const newPrayerRequests = response.value.prayerRequests ?? [];
 
-    setLoadStatus(LoadStatus.Success);
+      setPrayerRequestMetadata((currentMetadata) => ({
+        pageIndex: response.value.pageIndex,
+        numberOfPages: response.value.numberOfPages,
+        totalCount: response.value.totalCount,
+        prayerRequestsLoaded:
+          (currentMetadata.prayerRequestsLoaded ?? 0) +
+          newPrayerRequests.length,
+      }));
 
-    if (newPrayerRequests.length < 1) {
-      return;
-    }
+      setLoadStatus(LoadStatus.Success);
 
-    addPrayerRequestsToStore(newPrayerRequests);
+      if (newPrayerRequests.length < 1) {
+        return;
+      }
 
-    // Since prayer requests can be infinitely scrolled
-    // We don't want to get rid of the current existing prayer requests unless group ID changes.
-    setPrayerRequestIds((existingPrayerRequestIds) => {
-      const loadedPrayerRequestIds = newPrayerRequests.reduce(
-        (prayerRequestIds: number[], prayerRequest) => {
-          if (!prayerRequest.prayerRequestId) {
-            return prayerRequestIds;
-          }
+      addPrayerRequestsToStore(newPrayerRequests);
 
-          return prayerRequestIds.concat(prayerRequest.prayerRequestId);
-        },
-        [],
+      // Since prayer requests can be infinitely scrolled
+      // We don't want to get rid of the current existing prayer requests unless group ID changes.
+      setPrayerRequestIds((existingPrayerRequestIds) => {
+        const loadedPrayerRequestIds = newPrayerRequests.reduce(
+          (prayerRequestIds: number[], prayerRequest) => {
+            if (!prayerRequest.prayerRequestId) {
+              return prayerRequestIds;
+            }
+
+            return prayerRequestIds.concat(prayerRequest.prayerRequestId);
+          },
+          [],
+        );
+
+        return existingPrayerRequestIds.concat(loadedPrayerRequestIds);
+      });
+    },
+    [addPrayerRequestsToStore, openToaster, postPrayerRequestFilter, translate],
+  );
+
+  const refreshPrayerRequestsForGroup = React.useCallback(
+    async (prayerGroupId: number) => {
+      const filters: PrayerRequestFilterCriteria = {
+        ...prayerRequestFiltersRef.current,
+        pageIndex: 0,
+        pageSize: DEFAULT_PRAYER_REQUEST_FILTERS.pageSize,
+        prayerGroupIds: [prayerGroupId],
+      };
+
+      const response = await postPrayerRequestFilter(filters);
+
+      if (response.isError) {
+        openToaster({
+          message: translate("toaster.prayerRequestsRefresh.failure"),
+          variant: "error",
+        });
+
+        return;
+      }
+
+      const newPrayerRequests = response.value.prayerRequests ?? [];
+
+      setPrayerRequestFilters(filters);
+
+      setPrayerRequestMetadata({
+        numberOfPages: response.value.numberOfPages,
+        totalCount: response.value.totalCount,
+        prayerRequestsLoaded: newPrayerRequests.length,
+      });
+
+      setPrayerRequestLoadStatus(LoadStatus.Success);
+
+      if (!response.value.prayerRequests) {
+        return;
+      }
+
+      const prayerRequestIds = compact(
+        response.value.prayerRequests.map(
+          (prayerRequest) => prayerRequest.prayerRequestId,
+        ),
       );
 
-      return existingPrayerRequestIds.concat(loadedPrayerRequestIds);
-    });
-  };
-
-  const refreshPrayerRequestsForGroup = async (prayerGroupId: number) => {
-    const filters: PrayerRequestFilterCriteria = {
-      ...prayerRequestFilters,
-      pageIndex: 0,
-      pageSize: DEFAULT_PRAYER_REQUEST_FILTERS.pageSize,
-      prayerGroupIds: [prayerGroupId],
-    };
-
-    const response = await postPrayerRequestFilter(filters);
-
-    if (response.isError) {
-      openToaster({
-        message: translate("toaster.prayerRequestsRefresh.failure"),
-        variant: "error",
-      });
-
-      return;
-    }
-
-    const newPrayerRequests = response.value.prayerRequests ?? [];
-
-    setPrayerRequestFilters(filters);
-
-    setPrayerRequestMetadata({
-      numberOfPages: response.value.numberOfPages,
-      totalCount: response.value.totalCount,
-      prayerRequestsLoaded: newPrayerRequests.length,
-    });
-
-    setPrayerRequestLoadStatus(LoadStatus.Success);
-
-    if (!response.value.prayerRequests) {
-      return;
-    }
-
-    const prayerRequestIds = compact(
-      response.value.prayerRequests.map(
-        (prayerRequest) => prayerRequest.prayerRequestId,
-      ),
-    );
-
-    setPrayerRequestIds(prayerRequestIds);
-    addPrayerRequestsToStore(response.value.prayerRequests);
-  };
+      setPrayerRequestIds(prayerRequestIds);
+      addPrayerRequestsToStore(response.value.prayerRequests);
+    },
+    [addPrayerRequestsToStore, openToaster, postPrayerRequestFilter, translate],
+  );
 
   const numNotLoadedRequests = React.useMemo(() => {
     return (

@@ -1,3 +1,4 @@
+import { useFocusEffect } from "expo-router";
 import * as React from "react";
 
 import { useDeletePrayerGroupUser } from "../../api/delete-prayer-group-user";
@@ -161,10 +162,14 @@ export const usePrayerGroup = (prayerGroupId: number) => {
     );
   };
 
-  React.useEffect(() => {
-    loadPrayerGroupData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [prayerGroupId]);
+  const loadPrayerGroupDataRef = React.useRef<() => void>(loadPrayerGroupData);
+  // TODO: Replace with actual prayer group data refs
+
+  useFocusEffect(
+    React.useCallback(() => {
+      loadPrayerGroupDataRef.current();
+    }, []),
+  );
 
   const onAddUser = async () => {
     if (!userData?.userId) {

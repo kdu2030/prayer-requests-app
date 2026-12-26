@@ -26,10 +26,7 @@ const DrawerLayout: React.FC = () => {
       drawerContent={renderDrawerContent}
       backBehavior="history"
     >
-      <Drawer.Screen
-        name="prayergroup/[id]"
-        options={{ popToTopOnBlur: true }}
-      />
+      <Drawer.Screen name="prayergroup/[id]" />
       <Drawer.Screen name="search" options={{ headerShown: false }} />
     </Drawer>
   );

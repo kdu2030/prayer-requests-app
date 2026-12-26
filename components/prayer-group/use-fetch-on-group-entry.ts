@@ -15,7 +15,7 @@ export const useFetchOnGroupEntry = (
     const wasInGroup = previousPath?.startsWith(groupPath) ?? false;
     const isCurrentlyInGroup = pathname.startsWith(groupPath);
 
-    if (wasInGroup && !isCurrentlyInGroup) {
+    if (!wasInGroup && isCurrentlyInGroup) {
       fetchFunction();
     }
 

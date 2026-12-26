@@ -1,4 +1,3 @@
-import { useFocusEffect } from "expo-router";
 import * as React from "react";
 
 import { useDeletePrayerGroupUser } from "../../api/delete-prayer-group-user";
@@ -27,6 +26,7 @@ import { useToasterContext } from "../toasters/toaster-context";
 import { DEFAULT_PRAYER_REQUEST_FILTERS } from "./prayer-group-constants";
 import { usePrayerGroupContext } from "./prayer-group-context";
 import { addNewPrayerGroupToUserGroups } from "./prayer-group-helpers";
+import { useFetchOnGroupEntry } from "./use-fetch-on-group-entry";
 
 export const usePrayerGroup = (prayerGroupId: number) => {
   const [prayerGroupLoadStatus, setPrayerGroupLoadStatus] =
@@ -175,11 +175,7 @@ export const usePrayerGroup = (prayerGroupId: number) => {
     prayerGroupId,
   ]);
 
-  useFocusEffect(
-    React.useCallback(() => {
-      loadPrayerGroupData();
-    }, [loadPrayerGroupData]),
-  );
+  useFetchOnGroupEntry(loadPrayerGroupData, `/prayergroup/${prayerGroupId}`);
 
   const onAddUser = async () => {
     if (!userData?.userId) {

@@ -1,22 +1,22 @@
-import { FileInfo, getInfoAsync } from "expo-file-system";
+import { File } from "expo-file-system";
 import { PathObject } from "path-browserify";
 
 import { ContentType } from "../constants/file-constants";
 
 export const validateFileSizeFromFilePath = async (
-  value: string | undefined,
-  maxFileSizeBytes: number
+  filePath: string | undefined,
+  maxFileSizeBytes: number,
 ) => {
-  if (!value) {
+  if (!filePath) {
     return true;
   }
-  const fileInfo: FileInfo = await getInfoAsync(value);
+  const file = new File(filePath);
 
-  if (!fileInfo.exists) {
+  if (!file.exists) {
     return true;
   }
 
-  return fileInfo.size < maxFileSizeBytes;
+  return file.size < maxFileSizeBytes;
 };
 
 export const getContentType = (fileInfo: PathObject): ContentType => {

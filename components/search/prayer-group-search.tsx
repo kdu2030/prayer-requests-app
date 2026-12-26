@@ -34,7 +34,7 @@ export const PrayerGroupSearch: React.FC = () => {
       <View
         className="flex flex-row items-center justify-between w-full pl-2 pr-4 pb-2 shadow-md"
         style={{
-          backgroundColor: theme.colors.background,
+          backgroundColor: theme.colors.primary,
           shadowColor: theme.colors.shadow,
           paddingTop: insets.top + 8,
           zIndex: 10,
@@ -48,7 +48,7 @@ export const PrayerGroupSearch: React.FC = () => {
             <MaterialIcons
               name="arrow-back"
               size={28}
-              color={theme.colors.onSurface}
+              color={theme.colors.onSecondary}
             />
           </DismissTouchableOpacity>
           <TextInput

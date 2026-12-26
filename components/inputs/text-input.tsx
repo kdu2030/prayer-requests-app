@@ -30,6 +30,7 @@ export const TextInput: React.FC<Props> = ({
   onBlur = () => {},
   testID,
   customRef,
+
   ...props
 }) => {
   const { inputRef } = useBlurOnHide();

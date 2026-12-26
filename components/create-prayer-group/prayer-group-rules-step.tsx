@@ -81,8 +81,8 @@ export const PrayerGroupRulesStep: React.FC<Props> = ({ setWizardStep }) => {
           name="rules"
           containerClassNames="mb-5"
           label={translate("createPrayerGroup.rules.label")}
-          numberOfLines={5}
           multiline
+          contentStyle={{ minHeight: 120 }}
         />
 
         <FormikSelect

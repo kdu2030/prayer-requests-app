@@ -55,8 +55,8 @@ export const GroupNameDescriptionStep: React.FC<Props> = ({
             "createPrayerGroup.groupNameDescription.description",
           )}
           multiline
-          numberOfLines={5}
           required
+          contentStyle={{ minHeight: 120 }}
           testID={GroupNameDescriptionStepTestIds.descriptionInput}
         />
       </View>

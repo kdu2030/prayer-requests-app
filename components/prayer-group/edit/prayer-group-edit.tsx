@@ -73,7 +73,7 @@ export const PrayerGroupEdit: React.FC = () => {
                     {translate("common.actions.save")}
                   </DismissButton>
 
-                  <Text className="font-bold mb-3" variant="bodyLarge">
+                  <Text className="mb-3 font-bold" variant="bodyLarge">
                     {translate("common.actions.preview")}
                   </Text>
 
@@ -89,7 +89,7 @@ export const PrayerGroupEdit: React.FC = () => {
                     }
                   />
 
-                  <Text className="font-bold mt-5" variant="bodyLarge">
+                  <Text className="mt-5 font-bold" variant="bodyLarge">
                     {translate("prayerGroup.options.about")}
                   </Text>
 
@@ -111,7 +111,7 @@ export const PrayerGroupEdit: React.FC = () => {
                       "createPrayerGroup.groupNameDescription.description",
                     )}
                     multiline
-                    numberOfLines={5}
+                    contentStyle={{ minHeight: 120 }}
                     required
                     testID={PrayerGroupEditTestIds.descriptionInput}
                   />
@@ -121,7 +121,7 @@ export const PrayerGroupEdit: React.FC = () => {
                     className="mt-5"
                     label={translate("createPrayerGroup.rules.label")}
                     multiline
-                    numberOfLines={5}
+                    contentStyle={{ minHeight: 120 }}
                   />
 
                   <FormikSelect
@@ -133,11 +133,11 @@ export const PrayerGroupEdit: React.FC = () => {
                     required
                   />
 
-                  <Text variant="bodyLarge" className="font-bold mt-5">
+                  <Text variant="bodyLarge" className="mt-5 font-bold">
                     {translate("prayerGroup.edit.images")}
                   </Text>
 
-                  <View className="mt-5 flex flex-row items-center">
+                  <View className="flex flex-row items-center mt-5">
                     <Text variant="bodyLarge" className="w-1/2">
                       {translate("createPrayerGroup.groupImageColorStep.image")}
                     </Text>
@@ -166,7 +166,7 @@ export const PrayerGroupEdit: React.FC = () => {
                     </>
                   )}
 
-                  <View className="mt-6 flex flex-row items-center">
+                  <View className="flex flex-row items-center mt-6">
                     <Text variant="bodyLarge" className="w-1/2">
                       {translate(
                         "createPrayerGroup.groupImageColorStep.banner",

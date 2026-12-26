@@ -85,8 +85,11 @@ const Signup: React.FC = () => {
 
   return (
     <>
-      <SafeAreaView className="flex flex-1">
-        <StatusBar backgroundColor={theme.colors.background} />
+      <StatusBar translucent />
+      <SafeAreaView
+        className="flex flex-1"
+        style={{ backgroundColor: theme.colors.background }}
+      >
         <ScrollView
           contentContainerStyle={{
             display: "flex",

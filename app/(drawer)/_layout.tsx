@@ -1,8 +1,8 @@
 import {
+  Drawer,
   DrawerContentComponentProps,
   DrawerHeaderProps,
-} from "@react-navigation/drawer";
-import { Drawer } from "expo-router/drawer";
+} from "expo-router/drawer";
 import * as React from "react";
 
 import { DrawerContent } from "../../components/navigation/drawer-content";

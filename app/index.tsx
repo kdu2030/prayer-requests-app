@@ -3,11 +3,11 @@ import "expo-router/entry";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { registerRootComponent } from "expo";
 import { router } from "expo-router";
-import { StatusBar } from "expo-status-bar";
 import { NativeWindStyleSheet } from "nativewind";
 import * as React from "react";
 import { View } from "react-native";
 import { ActivityIndicator, Text, useTheme } from "react-native-paper";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 import { getUserSummaryRaw } from "../api/get-user-summary";
 import {
@@ -114,18 +114,15 @@ const AppContainer: React.FC = () => {
   }, []);
 
   return (
-    <>
-      <StatusBar backgroundColor={theme.colors.background} />
-      <View
-        className="flex items-center justify-center flex-1"
-        style={{ backgroundColor: theme.colors.background }}
-      >
-        <ActivityIndicator animating={true} size={70} />
-        <Text className="mt-5" variant="titleMedium">
-          {translate("loading.userData.text")}
-        </Text>
-      </View>
-    </>
+    <View
+      className="flex items-center justify-center flex-1"
+      style={{ backgroundColor: theme.colors.background }}
+    >
+      <ActivityIndicator animating={true} size={70} />
+      <Text className="mt-5" variant="titleMedium">
+        {translate("loading.userData.text")}
+      </Text>
+    </View>
   );
 };
 

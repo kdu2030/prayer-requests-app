@@ -1,11 +1,9 @@
 import { FontAwesome, Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import {
   DrawerContentComponentProps,
   DrawerContentScrollView,
-  useDrawerStatus,
-} from "@react-navigation/drawer";
-import { router } from "expo-router";
-import { StatusBar } from "expo-status-bar";
+} from "expo-router/drawer";
 import * as React from "react";
 import { View } from "react-native";
 import { useTheme } from "react-native-paper";
@@ -24,7 +22,7 @@ export const DrawerContent: React.FC<DrawerContentComponentProps> = (props) => {
   const { userData } = useApiDataContext();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const drawerStatus = useDrawerStatus();
+
   const { translate } = useI18N();
   const [showPrayerGroups, setShowPrayerGroups] =
     React.useState<boolean>(false);
@@ -33,7 +31,6 @@ export const DrawerContent: React.FC<DrawerContentComponentProps> = (props) => {
 
   return (
     <>
-      {drawerStatus === "open" && <StatusBar translucent />}
       <DrawerContentScrollView
         {...props}
         contentContainerStyle={{

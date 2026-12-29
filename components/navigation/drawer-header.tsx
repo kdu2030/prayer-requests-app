@@ -1,7 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
-import { DrawerHeaderProps } from "@react-navigation/drawer";
 import { router, useSegments } from "expo-router";
-import { StatusBar } from "expo-status-bar";
+import { DrawerHeaderProps } from "expo-router/drawer";
 import * as React from "react";
 import { View } from "react-native";
 import { Text } from "react-native-paper";
@@ -30,10 +29,8 @@ export const DrawerHeader: React.FC<DrawerHeaderProps> = ({ navigation }) => {
 
   return (
     <>
-      <StatusBar translucent />
-
       <View
-        className="flex flex-row items-center justify-between w-full px-4 pb-4 shadow-md z-10"
+        className="z-10 flex flex-row items-center justify-between w-full px-4 pb-4 shadow-md"
         style={{
           shadowColor: theme.colors.shadow,
           paddingTop: top + 16,

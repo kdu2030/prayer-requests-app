@@ -21,9 +21,8 @@ export const PrayerGroupSectionHeader: React.FC<Props> = ({ title }) => {
 
   return (
     <>
-      <StatusBar translucent />
       <View
-        className="flex flex-row justify-between w-full pb-4 px-4 items-center shadow-md z-10"
+        className="z-10 flex flex-row items-center justify-between w-full px-4 pb-4 shadow-md"
         style={{
           backgroundColor: theme.colors.primary,
           paddingTop: insets.top + 16,

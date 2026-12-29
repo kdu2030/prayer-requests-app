@@ -1,5 +1,4 @@
 import { router } from "expo-router";
-import { StatusBar } from "expo-status-bar";
 import { Formik, FormikProps, setNestedObjectValues } from "formik";
 import { isEmpty } from "lodash";
 import * as React from "react";
@@ -84,7 +83,6 @@ export const Signin: React.FC = () => {
 
   return (
     <>
-      <StatusBar translucent />
       <SafeAreaView
         className="flex flex-1"
         style={{ backgroundColor: theme.colors.background }}

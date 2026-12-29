@@ -29,10 +29,8 @@ export const PrayerGroupSearch: React.FC = () => {
 
   return (
     <>
-      <StatusBar translucent />
-
       <View
-        className="flex flex-row items-center justify-between w-full pl-2 pr-4 pb-2 shadow-md"
+        className="flex flex-row items-center justify-between w-full pb-2 pl-2 pr-4 shadow-md"
         style={{
           backgroundColor: theme.colors.primary,
           shadowColor: theme.colors.shadow,
@@ -82,7 +80,7 @@ export const PrayerGroupSearch: React.FC = () => {
         )}
 
         {groupSearchResults.length > 0 && (
-          <View className="flex flex-col mt-4 mx-4">
+          <View className="flex flex-col mx-4 mt-4">
             <FlatList
               data={groupSearchResults}
               testID={PrayerGroupSearchTestIds.prayerGroupResultsList}
@@ -102,7 +100,7 @@ export const PrayerGroupSearch: React.FC = () => {
                   borderless
                   testID={`${PrayerGroupSearchTestIds.prayerGroupResult}[${index}]`}
                 >
-                  <View className="flex-row gap-x-3 items-center px-4 py-2">
+                  <View className="flex-row items-center px-4 py-2 gap-x-3">
                     <ProfilePicture
                       url={group.avatarFile?.fileUrl}
                       width={36}

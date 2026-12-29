@@ -23,7 +23,7 @@ export const usePrayerGroupJoinRequests = (prayerGroupId: number) => {
   const { setPrayerGroupDetails } = usePrayerGroupContext();
 
   const [joinRequests, setJoinRequests] = React.useState<JoinRequestModel[]>(
-    []
+    [],
   );
   const [filteredJoinRequests, setFilteredJoinRequests] = React.useState<
     JoinRequestModel[]
@@ -34,7 +34,7 @@ export const usePrayerGroupJoinRequests = (prayerGroupId: number) => {
   const [joinRequestQuery, setJoinRequestQuery] = React.useState<string>();
 
   const [joinRequestForm, setJoinRequestForm] = React.useState<JoinRequestForm>(
-    { approvedJoinRequestIds: [], rejectedJoinRequestIds: [] }
+    { approvedJoinRequestIds: [], rejectedJoinRequestIds: [] },
   );
 
   const [isSaveLoading, setIsSaveLoading] = React.useState<boolean>(false);
@@ -63,12 +63,12 @@ export const usePrayerGroupJoinRequests = (prayerGroupId: number) => {
 
       setFilteredJoinRequests(filteredUsers);
     },
-    [joinRequests]
+    [joinRequests],
   );
 
   const debouncedLoadFilteredJoinRequests = React.useMemo(
     () => debounce(loadFilteredJoinRequests, DEBOUNCE_TIME),
-    [loadFilteredJoinRequests]
+    [loadFilteredJoinRequests],
   );
 
   const loadJoinRequests = React.useCallback(async () => {
@@ -76,7 +76,7 @@ export const usePrayerGroupJoinRequests = (prayerGroupId: number) => {
 
     const response = await postJoinRequestsSearch(
       prayerGroupId,
-      JOIN_REQUEST_SORT_CONFIG
+      JOIN_REQUEST_SORT_CONFIG,
     );
 
     if (response.isError) {
@@ -107,7 +107,7 @@ export const usePrayerGroupJoinRequests = (prayerGroupId: number) => {
 
   React.useEffect(() => {
     loadJoinRequests();
-  }, [loadJoinRequests, prayerGroupId]);
+  }, [loadJoinRequests]);
 
   const searchJoinRequests = (query: string) => {
     setJoinRequestQuery(query);
@@ -181,7 +181,7 @@ export const usePrayerGroupJoinRequests = (prayerGroupId: number) => {
 
       const updatedJoinRequests = joinRequests.filter(
         (joinRequest) =>
-          !removedJoinRequestsSet.has(joinRequest.joinRequestId ?? -1)
+          !removedJoinRequestsSet.has(joinRequest.joinRequestId ?? -1),
       );
 
       setJoinRequests(updatedJoinRequests);
@@ -204,7 +204,7 @@ export const usePrayerGroupJoinRequests = (prayerGroupId: number) => {
     } catch (error) {
       openToaster({
         message: translate(
-          "prayerGroup.joinRequest.unableToSaveJoinRequestUpdates"
+          "prayerGroup.joinRequest.unableToSaveJoinRequestUpdates",
         ),
         variant: "error",
       });

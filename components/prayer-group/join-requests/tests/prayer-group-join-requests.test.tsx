@@ -1,9 +1,5 @@
-import {
-  act,
-  fireEvent,
-  RenderResult,
-  waitFor,
-} from "@testing-library/react-native";
+import { act, fireEvent, RenderResult } from "@testing-library/react-native";
+import { cloneDeep } from "lodash";
 import * as React from "react";
 
 import { PostJoinRequestsSearchResponse } from "../../../../api/post-join-requests-search";
@@ -73,7 +69,7 @@ describe(PrayerGroupJoinRequests, () => {
       {
         isError: false,
         value: {
-          joinRequests: mockJoinRequests,
+          joinRequests: cloneDeep(mockJoinRequests),
         },
       };
 
@@ -90,16 +86,12 @@ describe(PrayerGroupJoinRequests, () => {
       `${JoinRequestTestIds.usernameValue}[0]`,
     );
 
-    await waitFor(() => {
-      expect(mockPostJoinRequestsSearch).toHaveBeenCalledWith(
-        1,
-        expectedSortConfig,
-      );
+    expect(joinRequestUsername).toHaveTextContent(expectedJoinRequestUsername);
 
-      expect(joinRequestUsername).toHaveTextContent(
-        expectedJoinRequestUsername,
-      );
-    });
+    expect(mockPostJoinRequestsSearch).toHaveBeenCalledWith(
+      1,
+      expectedSortConfig,
+    );
   });
 
   test("Join requests are searchable by username", async () => {
@@ -107,7 +99,7 @@ describe(PrayerGroupJoinRequests, () => {
       {
         isError: false,
         value: {
-          joinRequests: mockJoinRequests,
+          joinRequests: cloneDeep(mockJoinRequests),
         },
       };
 
@@ -134,7 +126,7 @@ describe(PrayerGroupJoinRequests, () => {
       {
         isError: false,
         value: {
-          joinRequests: mockJoinRequests,
+          joinRequests: cloneDeep(mockJoinRequests),
         },
       };
 
@@ -174,7 +166,7 @@ describe(PrayerGroupJoinRequests, () => {
       {
         isError: false,
         value: {
-          joinRequests: mockJoinRequests,
+          joinRequests: cloneDeep(mockJoinRequests),
         },
       };
 
